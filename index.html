@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261030_04" />
+  <link rel="stylesheet" href="style.css?v=20261219_01" />
 </head>
 <body>
   <!-- トースト通知 -->
@@ -92,7 +92,7 @@
             <div class="sticky-stepper">
               <button type="button" class="btn-step btn-step-xs" data-target="bHeight" data-action="dec" aria-label="身長を1cm減らす">−</button>
               <div class="sticky-input-wrap">
-                <input type="number" id="gHeightInput" class="num-direct-input sticky-num-input" min="130" max="200" step="1" value="170" />
+                <input type="number" id="gHeightInput" class="num-direct-input sticky-num-input" min="80" max="200" step="1" value="170" />
                 <span class="sticky-unit">cm</span>
               </div>
               <button type="button" class="btn-step btn-step-xs" data-target="bHeight" data-action="inc" aria-label="身長を1cm増やす">＋</button>
@@ -125,18 +125,19 @@
       <div class="sticky-patient-drawer hidden" id="stickyPatientDrawer">
         <div class="sticky-drawer-inner">
           <div class="sticky-slider-row">
-            <span class="bound-text">130cm</span>
-            <input type="range" id="gHeightSlider" class="custom-range" min="130" max="200" value="170" step="1" />
+            <span class="bound-text">80cm</span>
+            <input type="range" id="gHeightSlider" class="custom-range" min="80" max="200" value="170" step="1" />
             <span class="bound-text">200cm</span>
           </div>
           <div class="sticky-height-presets">
             <span class="shp-label">クイック選択:</span>
+            <button type="button" class="btn-height-preset" data-height="80">80cm</button>
+            <button type="button" class="btn-height-preset" data-height="100">100cm</button>
+            <button type="button" class="btn-height-preset" data-height="120">120cm</button>
+            <button type="button" class="btn-height-preset" data-height="140">140cm</button>
             <button type="button" class="btn-height-preset" data-height="150">150cm</button>
-            <button type="button" class="btn-height-preset" data-height="155">155cm</button>
             <button type="button" class="btn-height-preset" data-height="160">160cm</button>
-            <button type="button" class="btn-height-preset" data-height="165">165cm</button>
             <button type="button" class="btn-height-preset active" data-height="170">170cm</button>
-            <button type="button" class="btn-height-preset" data-height="175">175cm</button>
             <button type="button" class="btn-height-preset" data-height="180">180cm</button>
           </div>
         </div>
@@ -164,15 +165,15 @@
               <div class="stepper-wrap">
                 <button type="button" class="btn-step" data-target="bHeight" data-action="dec">−</button>
                 <div class="input-unit-wrap">
-                  <input type="number" id="bHeightInput" class="num-direct-input" min="130" max="200" step="1" value="170" />
+                  <input type="number" id="bHeightInput" class="num-direct-input" min="80" max="200" step="1" value="170" />
                   <span class="input-unit">cm</span>
                 </div>
                 <button type="button" class="btn-step" data-target="bHeight" data-action="inc">＋</button>
               </div>
             </div>
             <div class="range-wrapper">
-              <span class="bound-text">130</span>
-              <input type="range" id="bHeightSlider" class="custom-range" min="130" max="200" value="170" step="1" />
+              <span class="bound-text">80</span>
+              <input type="range" id="bHeightSlider" class="custom-range" min="80" max="200" value="170" step="1" />
               <span class="bound-text">200</span>
             </div>
           </div>
@@ -382,15 +383,15 @@
               <div class="stepper-wrap">
                 <button type="button" class="btn-step" data-target="aHeight" data-action="dec">−</button>
                 <div class="input-unit-wrap">
-                  <input type="number" id="aHeightInput" class="num-direct-input" min="130" max="200" step="1" value="170" />
+                  <input type="number" id="aHeightInput" class="num-direct-input" min="80" max="200" step="1" value="170" />
                   <span class="input-unit">cm</span>
                 </div>
                 <button type="button" class="btn-step" data-target="aHeight" data-action="inc">＋</button>
               </div>
             </div>
             <div class="range-wrapper">
-              <span class="bound-text">130</span>
-              <input type="range" id="aHeightSlider" class="custom-range" min="130" max="200" value="170" step="1" />
+              <span class="bound-text">80</span>
+              <input type="range" id="aHeightSlider" class="custom-range" min="80" max="200" value="170" step="1" />
               <span class="bound-text">200</span>
             </div>
           </div>
@@ -445,11 +446,11 @@
                 <label class="slider-label" for="cInput">静肺コンプライアンス (C)</label>
                 <div class="stepper-wrap">
                   <button type="button" class="btn-step" data-target="c" data-action="dec">−</button>
-                  <div class="input-unit-wrap"><input type="number" id="cInput" class="num-direct-input" min="10" max="120" step="1" value="50" /><span class="input-unit">mL/cmH2O</span></div>
+                  <div class="input-unit-wrap"><input type="number" id="cInput" class="num-direct-input" min="5" max="120" step="1" value="50" /><span class="input-unit">mL/cmH2O</span></div>
                   <button type="button" class="btn-step" data-target="c" data-action="inc">＋</button>
                 </div>
               </div>
-              <div class="range-wrapper"><span class="bound-text">10</span><input type="range" id="cSlider" class="custom-range" min="10" max="120" value="50" step="1" /><span class="bound-text">120</span></div>
+              <div class="range-wrapper"><span class="bound-text">5</span><input type="range" id="cSlider" class="custom-range" min="5" max="120" value="50" step="1" /><span class="bound-text">120</span></div>
               <span class="slider-hint">基準: 40〜70</span>
             </div>
           </div>
@@ -480,11 +481,11 @@
                 </div>
                 <div class="rec-stepper-wrap">
                   <button type="button" class="btn-step btn-step-sm" data-target="setMv" data-action="dec">−</button>
-                  <div class="input-unit-wrap"><input type="number" id="setMvInput" class="num-direct-input num-input-large text-amber" min="2.0" max="22.0" step="0.1" value="6.6" /><span class="input-unit">L/min</span></div>
+                  <div class="input-unit-wrap"><input type="number" id="setMvInput" class="num-direct-input num-input-large text-amber" min="0.5" max="22.0" step="0.1" value="6.6" /><span class="input-unit">L/min</span></div>
                   <button type="button" class="btn-step btn-step-sm" data-target="setMv" data-action="inc">＋</button>
                 </div>
                 <div class="card-slider-wrap">
-                  <input type="range" id="setMvSlider" class="custom-range range-amber" min="2.0" max="22.0" step="0.1" value="6.6" />
+                  <input type="range" id="setMvSlider" class="custom-range range-amber" min="0.5" max="22.0" step="0.1" value="6.6" />
                   <div class="slider-rec-track">
                     <div class="rec-marker marker-amber" id="markerRecMv" title="Otis推奨MV (クリックで推奨値へ移動)">
                       <span class="marker-tri">▲</span><span class="marker-lbl" id="markerLblMv">6.6</span>
@@ -506,11 +507,11 @@
                 </div>
                 <div class="rec-stepper-wrap">
                   <button type="button" class="btn-step btn-step-sm" data-target="setVt" data-action="dec">−</button>
-                  <div class="input-unit-wrap"><input type="number" id="setVtInput" class="num-direct-input num-input-large text-sky" min="200" max="950" step="10" value="470" /><span class="input-unit">mL</span></div>
+                  <div class="input-unit-wrap"><input type="number" id="setVtInput" class="num-direct-input num-input-large text-sky" min="40" max="950" step="5" value="470" /><span class="input-unit">mL</span></div>
                   <button type="button" class="btn-step btn-step-sm" data-target="setVt" data-action="inc">＋</button>
                 </div>
                 <div class="card-slider-wrap">
-                  <input type="range" id="setVtSlider" class="custom-range" min="200" max="950" step="10" value="470" />
+                  <input type="range" id="setVtSlider" class="custom-range" min="40" max="950" step="5" value="470" />
                   <div class="slider-rec-track">
                     <div class="rec-marker marker-sky" id="markerRecVt" title="Otis推奨Vt (クリックで推奨値へ移動)">
                       <span class="marker-tri">▲</span><span class="marker-lbl" id="markerLblVt">470</span>
@@ -626,11 +627,11 @@
               <label class="slider-label" for="advHeightInput">身長 (Height)</label>
               <div class="stepper-wrap">
                 <button type="button" class="btn-step" data-target="advHeight" data-action="dec">−</button>
-                <div class="input-unit-wrap"><input type="number" id="advHeightInput" class="num-direct-input" min="130" max="200" step="1" value="170" /><span class="input-unit">cm</span></div>
+                <div class="input-unit-wrap"><input type="number" id="advHeightInput" class="num-direct-input" min="80" max="200" step="1" value="170" /><span class="input-unit">cm</span></div>
                 <button type="button" class="btn-step" data-target="advHeight" data-action="inc">＋</button>
               </div>
             </div>
-            <div class="range-wrapper"><span class="bound-text">130</span><input type="range" id="advHeightSlider" class="custom-range" min="130" max="200" value="170" step="1" /><span class="bound-text">200</span></div>
+            <div class="range-wrapper"><span class="bound-text">80</span><input type="range" id="advHeightSlider" class="custom-range" min="80" max="200" value="170" step="1" /><span class="bound-text">200</span></div>
           </div>
           <div class="calc-strip">
             <div class="strip-item"><span class="strip-label">予測体重 (PBW)</span><div class="strip-val-wrap"><span class="strip-val text-teal" id="advPbwDisplay">66.0</span><span class="strip-unit">kg</span></div></div>
@@ -695,11 +696,11 @@
                     <label class="slider-label" for="advCInput">静肺コンプライアンス (C)</label>
                     <div class="stepper-wrap">
                       <button type="button" class="btn-step" data-target="advC" data-action="dec">−</button>
-                      <div class="input-unit-wrap"><input type="number" id="advCInput" class="num-direct-input" min="10" max="120" step="1" value="50" /><span class="input-unit">mL/cmH2O</span></div>
+                      <div class="input-unit-wrap"><input type="number" id="advCInput" class="num-direct-input" min="5" max="120" step="1" value="50" /><span class="input-unit">mL/cmH2O</span></div>
                       <button type="button" class="btn-step" data-target="advC" data-action="inc">＋</button>
                     </div>
                   </div>
-                  <div class="range-wrapper"><span class="bound-text">10</span><input type="range" id="advCSlider" class="custom-range" min="10" max="120" value="50" step="1" /><span class="bound-text">120</span></div>
+                  <div class="range-wrapper"><span class="bound-text">5</span><input type="range" id="advCSlider" class="custom-range" min="5" max="120" value="50" step="1" /><span class="bound-text">120</span></div>
                   <span class="slider-hint">基準: 40〜70</span>
                 </div>
               </div>
@@ -802,11 +803,11 @@
                 </div>
                 <div class="rec-stepper-wrap">
                   <button type="button" class="btn-step btn-step-sm" data-target="advSetMv" data-action="dec">−</button>
-                  <div class="input-unit-wrap"><input type="number" id="advSetMvInput" class="num-direct-input num-input-large text-amber" min="2.0" max="22.0" step="0.1" value="6.6" /><span class="input-unit">L/min</span></div>
+                  <div class="input-unit-wrap"><input type="number" id="advSetMvInput" class="num-direct-input num-input-large text-amber" min="0.5" max="22.0" step="0.1" value="6.6" /><span class="input-unit">L/min</span></div>
                   <button type="button" class="btn-step btn-step-sm" data-target="advSetMv" data-action="inc">＋</button>
                 </div>
                 <div class="card-slider-wrap">
-                  <input type="range" id="advSetMvSlider" class="custom-range range-amber" min="2.0" max="22.0" step="0.1" value="6.6" />
+                  <input type="range" id="advSetMvSlider" class="custom-range range-amber" min="0.5" max="22.0" step="0.1" value="6.6" />
                   <div class="slider-rec-track">
                     <div class="rec-marker marker-amber" id="advMarkerRecMv" title="Otis推奨MV (クリックで推奨値へ移動)">
                       <span class="marker-tri">▲</span><span class="marker-lbl" id="advMarkerLblMv">6.6</span>
@@ -828,11 +829,11 @@
                 </div>
                 <div class="rec-stepper-wrap">
                   <button type="button" class="btn-step btn-step-sm" data-target="advSetVt" data-action="dec">−</button>
-                  <div class="input-unit-wrap"><input type="number" id="advSetVtInput" class="num-direct-input num-input-large text-sky" min="200" max="950" step="10" value="470" /><span class="input-unit">mL</span></div>
+                  <div class="input-unit-wrap"><input type="number" id="advSetVtInput" class="num-direct-input num-input-large text-sky" min="40" max="950" step="5" value="470" /><span class="input-unit">mL</span></div>
                   <button type="button" class="btn-step btn-step-sm" data-target="advSetVt" data-action="inc">＋</button>
                 </div>
                 <div class="card-slider-wrap">
-                  <input type="range" id="advSetVtSlider" class="custom-range" min="200" max="950" step="10" value="470" />
+                  <input type="range" id="advSetVtSlider" class="custom-range" min="40" max="950" step="5" value="470" />
                   <div class="slider-rec-track">
                     <div class="rec-marker marker-sky" id="advMarkerRecVt" title="Otis推奨Vt (クリックで推奨値へ移動)">
                       <span class="marker-tri">▲</span><span class="marker-lbl" id="advMarkerLblVt">470</span>
@@ -2247,6 +2248,6 @@ ight)$$（※CO2産生量 VCO2 一定の仮定）</span>
       </div>
     </div>
   </div>
-  <script src="app.js?v=20261030_04"></script>
+  <script src="app.js?v=20261219_01"></script>
 </body>
 </html>

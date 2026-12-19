@@ -6,9 +6,13 @@
   "use strict";
 
   // ==========================================
-  // ユーティリティ (Devine予測体重式)
+  // ユーティリティ (成人: Devine予測体重式 / 小児<152.4cm: Traub-Kichen式)
   // ==========================================
   function calcPBW(gender, heightCm) {
+    if (heightCm < 152.4) {
+      // 小児域（80〜152.3cm）は成人式が負値・過小値となるため標準身長ベースIBW式(Traub-Kichen式)を適用
+      return 2.05 * Math.exp(0.02 * heightCm);
+    }
     if (gender === "male") {
       return 50.0 + 0.91 * (heightCm - 152.4);
     } else {
@@ -29,7 +33,7 @@
     let ti = tTotal * tiRatio;
     if (ti < rcExpSec) ti = rcExpSec;
     if (ti > 1.5) ti = 1.5;
-    if (ti < 0.6) ti = 0.6;
+    if (ti < 0.4) ti = 0.4;
     return Math.round(ti * 20) / 20;
   }
 
@@ -623,7 +627,7 @@
     } else if (lockState.rr && optState.setRr > 0) {
       // RR がロックされている場合：RR を固定したまま Vt を連動計算
       let newVt = Math.round((optState.setMv * 1000) / optState.setRr);
-      if (newVt < 150) newVt = 150;
+      if (newVt < 40) newVt = 40;
       if (newVt > 1200) newVt = 1200;
       optState.setVt = newVt;
     } else {
@@ -660,7 +664,7 @@
     if (lockState.rr && optState.setRr > 0) {
       // RR がロックされている場合：RR を固定したまま MV を連動計算
       let newMv = Math.round((optState.setVt * optState.setRr) / 100) / 10;
-      if (newMv < 2.0) newMv = 2.0;
+      if (newMv < 0.5) newMv = 0.5;
       if (newMv > 22.0) newMv = 22.0;
       optState.setMv = newMv;
     } else {
@@ -689,13 +693,13 @@
     if (lockState.vt && optState.setVt > 0) {
       // Vt がロックされている場合：Vt を固定したまま MV を連動計算
       let newMv = Math.round((optState.setVt * optState.setRr) / 100) / 10;
-      if (newMv < 2.0) newMv = 2.0;
+      if (newMv < 0.5) newMv = 0.5;
       if (newMv > 22.0) newMv = 22.0;
       optState.setMv = newMv;
     } else {
       // MV がロックされている、またはロックなしの場合：MV を維持したまま Vt を連動計算
       let newVt = Math.round((optState.setMv * 1000) / optState.setRr);
-      if (newVt < 150) newVt = 150;
+      if (newVt < 40) newVt = 40;
       if (newVt > 1200) newVt = 1200;
       optState.setVt = newVt;
     }
@@ -745,7 +749,7 @@
     const etRatio = optState.etco2 / 38;
     let targetMvL = baseMvL * etRatio;
     targetMvL = Math.round(targetMvL * 10) / 10;
-    if (targetMvL < 2.0) targetMvL = 2.0;
+    if (targetMvL < 0.5) targetMvL = 0.5;
     if (targetMvL > 22.0) targetMvL = 22.0;
     optState.recMv = targetMvL;
 
@@ -755,7 +759,7 @@
     let optF = (Math.sqrt(Math.max(0.1, term1)) - 1) / (a * rcExpSec);
     optF = Math.round(optF);
     if (optF < 8) optF = 8;
-    if (optF > 36) optF = 36;
+    if (optF > 40) optF = 40;
     optState.recRr = optF;
 
     optState.recVt = Math.round((optState.recMv * 1000) / optState.recRr);
@@ -772,7 +776,7 @@
         optState.setRr = newRr;
       } else if (lockState.rr && optState.setRr > 0) {
         let newVt = Math.round((optState.setMv * 1000) / optState.setRr);
-        if (newVt < 150) newVt = 150;
+        if (newVt < 40) newVt = 40;
         if (newVt > 1200) newVt = 1200;
         optState.setVt = newVt;
       } else {
@@ -823,8 +827,8 @@
     pillRecTi.textContent = "推奨 " + optState.recTi.toFixed(2);
 
     // スライダー上の Otis 推奨値マーカー (▲) 位置更新
-    updateRecMarker("markerRecMv", "markerLblMv", optState.recMv, 2.0, 22.0, 1);
-    updateRecMarker("markerRecVt", "markerLblVt", optState.recVt, 200, 950, 0);
+    updateRecMarker("markerRecMv", "markerLblMv", optState.recMv, 0.5, 22.0, 1);
+    updateRecMarker("markerRecVt", "markerLblVt", optState.recVt, 40, 950, 0);
     updateRecMarker("markerRecRr", "markerLblRr", optState.recRr, 6, 42, 0);
     updateRecMarker("markerRecTi", "markerLblTi", optState.recTi, 0.40, 2.20, 2);
 
@@ -1198,7 +1202,7 @@
   // ABG目標MV反映ボタン
   btnApplyAbgMv.addEventListener("click", () => {
     const abgTargetMv = parseFloat(advAbgTargetMvDisplay.textContent);
-    if (!isNaN(abgTargetMv) && abgTargetMv >= 2.0 && abgTargetMv <= 22.0) {
+    if (!isNaN(abgTargetMv) && abgTargetMv >= 0.5 && abgTargetMv <= 22.0) {
       handleAdvMvChange(abgTargetMv);
     }
   });
@@ -1240,7 +1244,7 @@
     } else if (lockState.rr && advState.setRr > 0) {
       // RR がロックされている場合：RR を固定したまま Vt を連動計算
       let newVt = Math.round((advState.setMv * 1000) / advState.setRr);
-      if (newVt < 150) newVt = 150;
+      if (newVt < 40) newVt = 40;
       if (newVt > 1200) newVt = 1200;
       advState.setVt = newVt;
     } else {
@@ -1278,7 +1282,7 @@
     if (lockState.rr && advState.setRr > 0) {
       // RR がロックされている場合：RR を固定したまま MV を連動計算
       let newMv = Math.round((advState.setVt * advState.setRr) / 100) / 10;
-      if (newMv < 2.0) newMv = 2.0;
+      if (newMv < 0.5) newMv = 0.5;
       if (newMv > 22.0) newMv = 22.0;
       advState.setMv = newMv;
     } else {
@@ -1307,13 +1311,13 @@
     if (lockState.vt && advState.setVt > 0) {
       // Vt がロックされている場合：Vt を固定したまま MV を連動計算
       let newMv = Math.round((advState.setVt * advState.setRr) / 100) / 10;
-      if (newMv < 2.0) newMv = 2.0;
+      if (newMv < 0.5) newMv = 0.5;
       if (newMv > 22.0) newMv = 22.0;
       advState.setMv = newMv;
     } else {
       // MV がロックされている、またはロックなしの場合：MV を維持したまま Vt を連動計算
       let newVt = Math.round((advState.setMv * 1000) / advState.setRr);
-      if (newVt < 150) newVt = 150;
+      if (newVt < 40) newVt = 40;
       if (newVt > 1200) newVt = 1200;
       advState.setVt = newVt;
     }
@@ -1372,7 +1376,7 @@
     const etRatio = advState.etco2 / 38;
     let targetMvL = baseMvL * etRatio;
     targetMvL = Math.round(targetMvL * 10) / 10;
-    if (targetMvL < 2.0) targetMvL = 2.0;
+    if (targetMvL < 0.5) targetMvL = 0.5;
     if (targetMvL > 22.0) targetMvL = 22.0;
     advState.recMv = targetMvL;
 
@@ -1382,7 +1386,7 @@
     let optF = (Math.sqrt(Math.max(0.1, term1)) - 1) / (a * rcExpSec);
     optF = Math.round(optF);
     if (optF < 8) optF = 8;
-    if (optF > 36) optF = 36;
+    if (optF > 40) optF = 40;
     advState.recRr = optF;
 
     advState.recVt = Math.round((advState.recMv * 1000) / advState.recRr);
@@ -1399,7 +1403,7 @@
         advState.setRr = newRr;
       } else if (lockState.rr && advState.setRr > 0) {
         let newVt = Math.round((advState.setMv * 1000) / advState.setRr);
-        if (newVt < 150) newVt = 150;
+        if (newVt < 40) newVt = 40;
         if (newVt > 1200) newVt = 1200;
         advState.setVt = newVt;
       } else {
@@ -1519,8 +1523,8 @@
     advPillRecTi.textContent = "推奨 " + advState.recTi.toFixed(2);
 
     // スライダー上の Otis 推奨値マーカー (▲) 位置更新
-    updateRecMarker("advMarkerRecMv", "advMarkerLblMv", advState.recMv, 2.0, 22.0, 1);
-    updateRecMarker("advMarkerRecVt", "advMarkerLblVt", advState.recVt, 200, 950, 0);
+    updateRecMarker("advMarkerRecMv", "advMarkerLblMv", advState.recMv, 0.5, 22.0, 1);
+    updateRecMarker("advMarkerRecVt", "advMarkerLblVt", advState.recVt, 40, 950, 0);
     updateRecMarker("advMarkerRecRr", "advMarkerLblRr", advState.recRr, 6, 42, 0);
     updateRecMarker("advMarkerRecTi", "advMarkerLblTi", advState.recTi, 0.40, 2.20, 2);
 
@@ -1719,27 +1723,27 @@
   // 全ステッパー ＆ 直接入力 統合管理
   // ==========================================
   const paramConfig = {
-    bHeight: { min: 130, max: 200, step: 1, decimals: 0 },
+    bHeight: { min: 80, max: 200, step: 1, decimals: 0 },
     bMvPct: { min: 25, max: 350, step: 5, decimals: 0 },
 
-    aHeight: { min: 130, max: 200, step: 1, decimals: 0 },
+    aHeight: { min: 80, max: 200, step: 1, decimals: 0 },
     etco2: { min: 20, max: 70, step: 1, decimals: 0 },
     r: { min: 3, max: 35, step: 1, decimals: 0 },
-    c: { min: 10, max: 120, step: 1, decimals: 0 },
-    setMv: { min: 2.0, max: 22.0, step: 0.1, decimals: 1 },
-    setVt: { min: 200, max: 950, step: 10, decimals: 0 },
+    c: { min: 5, max: 120, step: 1, decimals: 0 },
+    setMv: { min: 0.5, max: 22.0, step: 0.1, decimals: 1 },
+    setVt: { min: 40, max: 950, step: 5, decimals: 0 },
     setRr: { min: 6, max: 42, step: 1, decimals: 0 },
     setTi: { min: 0.40, max: 2.20, step: 0.05, decimals: 2 },
 
-    advHeight: { min: 130, max: 200, step: 1, decimals: 0 },
+    advHeight: { min: 80, max: 200, step: 1, decimals: 0 },
     advEtco2: { min: 20, max: 70, step: 1, decimals: 0 },
     advR: { min: 3, max: 35, step: 1, decimals: 0 },
-    advC: { min: 10, max: 120, step: 1, decimals: 0 },
+    advC: { min: 5, max: 120, step: 1, decimals: 0 },
     advPaco2: { min: 20, max: 95, step: 1, decimals: 0 },
     advPh: { min: 7.00, max: 7.65, step: 0.01, decimals: 2 },
     advTargetPaco2: { min: 25, max: 65, step: 1, decimals: 0 },
-    advSetMv: { min: 2.0, max: 22.0, step: 0.1, decimals: 1 },
-    advSetVt: { min: 200, max: 950, step: 10, decimals: 0 },
+    advSetMv: { min: 0.5, max: 22.0, step: 0.1, decimals: 1 },
+    advSetVt: { min: 40, max: 950, step: 5, decimals: 0 },
     advSetRr: { min: 6, max: 42, step: 1, decimals: 0 },
     advSetTi: { min: 0.40, max: 2.20, step: 0.05, decimals: 2 },
     advPeep: { min: 3, max: 22, step: 1, decimals: 0 }
